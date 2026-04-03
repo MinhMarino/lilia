@@ -11,8 +11,12 @@ const beVietnamPro = Be_Vietnam_Pro({
 });
 
 export const metadata: Metadata = {
-  title: "Landing page",
+  title: "Thi cùng Lilia",
   description: "",
+  icons: {
+    icon: "/lilia-logo.ico",
+    apple: "/images/lilia-logo.png",
+  },
 };
 
 export default function RootLayout({

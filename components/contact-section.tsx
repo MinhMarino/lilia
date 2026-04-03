@@ -68,6 +68,7 @@ function FieldIcon({ type }: { type: "name" | "email" | "phone" | "org" | "messa
 export function ContactSection() {
   const [form, setForm] = useState<FormData>(initialFormData);
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     AOS.init({
@@ -83,9 +84,30 @@ export function ContactSection() {
     setForm((prev) => ({ ...prev, [field]: e.target.value }));
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(form),
+      });
+
+      if (response.ok) {
+        setSubmitted(true);
+      } else {
+        alert('Có lỗi xảy ra khi gửi thông tin. Vui lòng thử lại sau.');
+      }
+    } catch (error) {
+      console.error('Contact error:', error);
+      alert('Có lỗi xảy ra khi kết nối tới máy chủ. Vui lòng thử lại sau.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const inputBase =
@@ -140,7 +162,7 @@ export function ContactSection() {
                 <div>
                   <p className="text-sm font-medium text-zinc-500">Hotline</p>
                   <a href="tel:1900xxxx" className="text-base font-semibold text-zinc-900 hover:text-[#D53C4B] transition-colors">
-                    1900 xxxx
+                    0382468854
                   </a>
                 </div>
               </div>
@@ -279,13 +301,26 @@ export function ContactSection() {
 
                 <button
                   type="submit"
-                  className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-[#D53C4B] px-6 py-3.5 text-base font-bold text-white shadow-[0_4px_14px_rgba(213,60,75,0.3)] transition-all duration-300 hover:bg-[#b83240] hover:shadow-[0_8px_24px_rgba(213,60,75,0.4)] active:scale-[0.98]"
+                  disabled={isSubmitting}
+                  className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-[#D53C4B] px-6 py-3.5 text-base font-bold text-white shadow-[0_4px_14px_rgba(213,60,75,0.3)] transition-all duration-300 hover:bg-[#b83240] hover:shadow-[0_8px_24px_rgba(213,60,75,0.4)] active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed"
                 >
-                  Gửi thông tin
-                  <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M5 12h14" />
-                    <path d="m12 5 7 7-7 7" />
-                  </svg>
+                  {isSubmitting ? (
+                    <>
+                      <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                      </svg>
+                      Đang gửi...
+                    </>
+                  ) : (
+                    <>
+                      Gửi thông tin
+                      <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M5 12h14" />
+                        <path d="m12 5 7 7-7 7" />
+                      </svg>
+                    </>
+                  )}
                 </button>
 
                 <p className="mt-4 text-center text-xs leading-5 text-zinc-400">

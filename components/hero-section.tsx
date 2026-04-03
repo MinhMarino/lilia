@@ -140,12 +140,33 @@ export function HeroSection() {
       className="relative overflow-x-clip overflow-y-visible bg-white pb-16 pt-6 sm:pb-20 sm:pt-8 lg:pb-24 lg:pt-10"
       aria-labelledby="hero-heading"
     >
+      {/* Background modern Blobs */}
+      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+        <motion.div
+          className="absolute -left-20 top-0 h-[500px] w-[500px] rounded-full bg-[radial-gradient(circle,rgba(213,60,75,0.08)_0%,transparent_70%)] blur-[80px]"
+          animate={{
+            x: [0, 50, 0],
+            y: [0, 30, 0],
+          }}
+          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+        />
+        <motion.div
+          className="absolute -right-20 bottom-20 h-[600px] w-[600px] rounded-full bg-[radial-gradient(circle,rgba(242,230,177,0.15)_0%,transparent_70%)] blur-[100px]"
+          animate={{
+            x: [0, -40, 0],
+            y: [0, -60, 0],
+          }}
+          transition={{ duration: 12, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+        />
+      </div>
+
       <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-[104px]">
         <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-8 xl:gap-12">
           <motion.div
             className="relative z-10 max-w-xl lg:max-w-none"
             initial={reduceMotion ? false : "hidden"}
-            animate="visible"
+            whileInView="visible"
+            viewport={{ once: true }}
             variants={stagger}
           >
             <motion.h1
@@ -154,7 +175,7 @@ export function HeroSection() {
               variants={stagger}
             >
               <motion.span className="block" variants={slideFromLeft}>
-                Số hoá bài thi cùng Lilia
+                Thi cùng Lilia
               </motion.span>
             </motion.h1>
 
@@ -166,7 +187,11 @@ export function HeroSection() {
               className="mt-8 flex flex-wrap items-center gap-3 sm:mt-10"
               variants={slideFromLeft}
             >
-              <motion.div className="group relative inline-flex" whileHover="hover">
+              <motion.div 
+                className="group relative inline-flex" 
+                whileHover="hover"
+                whileTap={{ scale: 0.96 }}
+              >
                 <motion.span
                   className="pointer-events-none absolute -inset-[2px] rounded-[52px] blur-[8px]"
                   style={{
@@ -181,7 +206,7 @@ export function HeroSection() {
                   whileHover={
                     reduceMotion
                       ? { opacity: 0.75 }
-                      : { opacity: 1, scale: 1.08, filter: "blur(12px)" }
+                      : { opacity: 1, scale: 1.1, filter: "blur(14px)" }
                   }
                   transition={
                     reduceMotion
@@ -191,7 +216,7 @@ export function HeroSection() {
                 />
                 <Link
                   href="#features"
-                  className="relative z-10 flex cursor-pointer items-center gap-0 overflow-hidden rounded-[49px] border border-[#D53C4B] bg-[#fff7db] pl-9 pr-2 py-3 shadow-[0_4px_11px_rgba(0,0,0,0.2)] outline-none ring-[var(--ring)] transition-all duration-300 hover:shadow-[0_12px_26px_rgba(213,60,75,0.38)] focus-visible:ring-2 sm:pl-[2.125rem]"
+                  className="relative z-10 flex cursor-pointer items-center gap-0 overflow-hidden rounded-[49px] border border-[#D53C4B] bg-[#fff7db] pl-9 pr-2 py-3 shadow-[0_4px_11px_rgba(0,0,0,0.2)] outline-none ring-[var(--ring)] transition-all duration-500 hover:shadow-[0_12px_32px_rgba(213,60,75,0.45)] focus-visible:ring-2 sm:pl-[2.125rem] hover:-translate-y-1"
                 >
                   <span
                     className="inline-flex min-w-[14.5rem] pr-5 text-xl font-bold tracking-[-0.02em] text-black transition-colors duration-300 group-hover:text-[#D53C4B]"
@@ -217,10 +242,10 @@ export function HeroSection() {
                         <motion.span
                           key={`cta-micro-label-${ctaLabelIndex}`}
                           className="inline-block whitespace-nowrap"
-                          initial={{ opacity: 0, x: 10 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          exit={{ opacity: 0, x: -10 }}
-                          transition={{ duration: 0.24, ease: "easeOut" }}
+                          initial={{ opacity: 0, y: 12 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -12 }}
+                          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                         >
                           {currentCtaMicroLabel}
                         </motion.span>
@@ -236,7 +261,7 @@ export function HeroSection() {
                           ? { opacity: 0.22, scale: 1.04 }
                           : { opacity: [0.18, 0.38, 0.18], scale: [1.03, 1.16, 1.03] }
                       }
-                      whileHover={reduceMotion ? { opacity: 0.3 } : { opacity: 0.55, scale: 1.24 }}
+                      whileHover={reduceMotion ? { opacity: 0.3 } : { opacity: 0.55, scale: 1.28 }}
                       transition={
                         reduceMotion
                           ? { duration: 0.2 }
@@ -246,8 +271,8 @@ export function HeroSection() {
                     <motion.span
                       className="relative z-10 flex h-full w-full items-center justify-center rounded-full text-white"
                       style={{ backgroundColor: heroPrimary }}
-                      whileHover={reduceMotion ? {} : { scale: 1.06, boxShadow: "0 0 18px rgba(213,60,75,0.55)" }}
-                      transition={{ duration: 0.25, ease: "easeOut" }}
+                      whileHover={reduceMotion ? {} : { scale: 1.1, boxShadow: "0 0 20px rgba(213,60,75,0.6)" }}
+                      transition={{ duration: 0.3, ease: "easeOut" }}
                     >
                       <motion.svg
                         width="22"
@@ -256,7 +281,7 @@ export function HeroSection() {
                         fill="none"
                         xmlns="http://www.w3.org/2000/svg"
                         className="ml-0.5"
-                        animate={reduceMotion ? {} : { x: [0, 1.4, 0], y: [0, -1, 0] }}
+                        animate={reduceMotion ? {} : { x: [0, 2, 0], scale: [1, 1.1, 1] }}
                         transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
                       >
                         <path
