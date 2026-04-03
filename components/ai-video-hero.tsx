@@ -2,6 +2,7 @@
 
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { useEffect, useRef } from "react";
+import { TypingAnimation } from "./ui/typing-animation";
 
 const slideEase = [0.22, 1, 0.36, 1] as const;
 
@@ -88,7 +89,7 @@ export function AIVideoHero() {
             id="ai-hero-heading"
             className="text-3xl font-bold leading-tight tracking-tight text-zinc-900 sm:text-4xl lg:text-5xl"
           >
-            Trợ lý A.I hỗ trợ soạn đề
+            <TypingAnimation text="Trợ lý A.I hỗ trợ soạn đề" delay={0.2} />
           </h2>
 
           <motion.p

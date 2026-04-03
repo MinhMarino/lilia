@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
+import { TypingAnimation } from "./ui/typing-animation";
 
 const heroPrimary = "#D53C4B";
 const heroAccent = "#F2E6B1";
@@ -104,33 +105,33 @@ export function HeroSection() {
   const slideFromLeft = reduceMotion
     ? { hidden: {}, visible: {} }
     : {
-        hidden: { opacity: 0, x: -44 },
-        visible: {
-          opacity: 1,
-          x: 0,
-          transition: { duration: 0.55, ease: slideEase },
-        },
-      };
+      hidden: { opacity: 0, x: -44 },
+      visible: {
+        opacity: 1,
+        x: 0,
+        transition: { duration: 0.55, ease: slideEase },
+      },
+    };
 
   const slideFromRight = reduceMotion
     ? { hidden: {}, visible: {} }
     : {
-        hidden: { opacity: 0, x: 44 },
-        visible: {
-          opacity: 1,
-          x: 0,
-          transition: { duration: 0.55, ease: slideEase },
-        },
-      };
+      hidden: { opacity: 0, x: 44 },
+      visible: {
+        opacity: 1,
+        x: 0,
+        transition: { duration: 0.55, ease: slideEase },
+      },
+    };
 
   const stagger = reduceMotion
     ? { hidden: {}, visible: {} }
     : {
-        hidden: {},
-        visible: {
-          transition: { staggerChildren: 0.1, delayChildren: 0.06 },
-        },
-      };
+      hidden: {},
+      visible: {
+        transition: { staggerChildren: 0.1, delayChildren: 0.06 },
+      },
+    };
 
   const currentCtaMicroLabel = ctaMicroLabels[ctaLabelIndex] ?? ctaMicroLabels[0];
 
@@ -175,7 +176,7 @@ export function HeroSection() {
               variants={stagger}
             >
               <motion.span className="block" variants={slideFromLeft}>
-                Thi cùng Lilia
+                <TypingAnimation text="Thi cùng Lilia" delay={0.1} />
               </motion.span>
             </motion.h1>
 
@@ -187,8 +188,8 @@ export function HeroSection() {
               className="mt-8 flex flex-wrap items-center gap-3 sm:mt-10"
               variants={slideFromLeft}
             >
-              <motion.div 
-                className="group relative inline-flex" 
+              <motion.div
+                className="group relative inline-flex"
                 whileHover="hover"
                 whileTap={{ scale: 0.96 }}
               >
@@ -219,7 +220,7 @@ export function HeroSection() {
                   className="relative z-10 flex cursor-pointer items-center gap-0 overflow-hidden rounded-[49px] border border-[#D53C4B] bg-[#fff7db] pl-9 pr-2 py-3 shadow-[0_4px_11px_rgba(0,0,0,0.2)] outline-none ring-[var(--ring)] transition-all duration-500 hover:shadow-[0_12px_32px_rgba(213,60,75,0.45)] focus-visible:ring-2 sm:pl-[2.125rem] hover:-translate-y-1"
                 >
                   <span
-                    className="inline-flex min-w-[14.5rem] pr-5 text-xl font-bold tracking-[-0.02em] text-black transition-colors duration-300 group-hover:text-[#D53C4B]"
+                    className="relative inline-flex min-w-[14.5rem] pr-5 text-xl font-bold tracking-[-0.02em] text-black transition-colors duration-300 group-hover:text-[#D53C4B]"
                     style={ctaLabelWidth ? { width: `${ctaLabelWidth}px` } : undefined}
                   >
                     <span className="pointer-events-none absolute left-0 top-0 -z-10 opacity-0" aria-hidden>
@@ -238,14 +239,14 @@ export function HeroSection() {
                     {reduceMotion ? (
                       ctaMicroLabels[0]
                     ) : (
-                      <AnimatePresence initial={false} mode="sync">
+                      <AnimatePresence initial={false} mode="popLayout">
                         <motion.span
                           key={`cta-micro-label-${ctaLabelIndex}`}
                           className="inline-block whitespace-nowrap"
-                          initial={{ opacity: 0, y: 12 }}
+                          initial={{ opacity: 0, y: 15 }}
                           animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: -12 }}
-                          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                          exit={{ opacity: 0, y: -15 }}
+                          transition={{ duration: 0.45, ease: [0.25, 1, 0.36, 1] }}
                         >
                           {currentCtaMicroLabel}
                         </motion.span>
@@ -315,9 +316,9 @@ export function HeroSection() {
                     reduceMotion
                       ? { x: 0, y: 0 }
                       : {
-                          x: cursorOffset.x * item.parallaxX,
-                          y: cursorOffset.y * item.parallaxY,
-                        }
+                        x: cursorOffset.x * item.parallaxX,
+                        y: cursorOffset.y * item.parallaxY,
+                      }
                   }
                   transition={{ type: "spring", stiffness: 140, damping: 16, mass: 0.4 }}
                 >
@@ -353,6 +354,47 @@ export function HeroSection() {
           </div>
         </div>
       </div>
+
+      {/* Scroll Indicator */}
+      <motion.div
+        className="absolute bottom-6 left-1/2 z-20 -translate-x-1/2 sm:bottom-8 lg:bottom-10"
+        initial={reduceMotion ? false : { opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 1.2, duration: 0.8 }}
+      >
+        <a
+          href="#features"
+          onClick={(e) => {
+            e.preventDefault();
+            const target = document.getElementById('features');
+            if (target) {
+              const y = target.getBoundingClientRect().top + window.scrollY;
+              window.scrollTo({ top: y, behavior: 'smooth' });
+            }
+            // Add a fallback hash update
+            history.pushState(null, '', '#features');
+          }}
+          className="group flex flex-col items-center gap-3 outline-none cursor-pointer"
+          aria-label="Cuộn xuống phần tính năng"
+        >
+          <motion.span
+            className="text-[11px] font-bold uppercase tracking-[0.25em] text-zinc-500 transition-colors duration-300 group-hover:text-[#D53C4B] sm:text-xs"
+            animate={{ y: [0, -3, 0] }}
+            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+          >
+            Khám phá
+          </motion.span>
+          <div className="relative flex h-12 w-[24px] justify-center rounded-full border-2 border-[#D53C4B]/40 bg-white/80 pt-2 shadow-[0_4px_16px_rgba(213,60,75,0.15)] backdrop-blur-sm transition-all duration-300 group-hover:-translate-y-1 group-hover:border-[#D53C4B] group-hover:bg-white group-hover:shadow-[0_8px_24px_rgba(213,60,75,0.3)] sm:h-[52px] sm:w-[28px]">
+            <motion.div
+              animate={reduceMotion ? {} : { y: [0, 16, 0] }}
+              transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+              className="h-2 w-1.5 rounded-full bg-[#D53C4B] sm:h-2.5 sm:w-1.5"
+            />
+            {/* Vòng hào quang sáng lên khi hover */}
+            <div className="absolute -inset-3 -z-10 rounded-full bg-[#D53C4B]/20 opacity-0 blur-xl transition-opacity duration-300 group-hover:animate-pulse group-hover:opacity-100" />
+          </div>
+        </a>
+      </motion.div>
     </section>
   );
 }

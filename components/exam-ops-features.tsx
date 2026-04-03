@@ -3,6 +3,7 @@
 import AOS from "aos";
 import "aos/dist/aos.css";
 import { useEffect } from "react";
+import { TypingAnimation } from "./ui/typing-animation";
 
 type FeatureItem = {
   label: string;
@@ -103,7 +104,7 @@ export function ExamOpsFeatures() {
       <div className="mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-8">
         <div data-aos="zoom-in-up" data-aos-duration="1000">
           <h2 id="exam-ops-features-heading" className="mt-4 text-3xl font-bold leading-tight text-zinc-900 sm:text-4xl text-center">
-            Bộ năng lực đảm bảo kỳ thi an toàn, ổn định và minh bạch
+            <TypingAnimation text="Bộ năng lực đảm bảo kỳ thi an toàn, ổn định và minh bạch" delay={0.2} />
           </h2>
         </div>
 

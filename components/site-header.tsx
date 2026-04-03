@@ -8,7 +8,7 @@ import { List, X } from "@phosphor-icons/react";
 
 const navItems = [
   { href: "#home", label: "Trang chủ" },
-  { href: "#features", label: "Nền tảng" },
+  { href: "#features", label: "Tính năng" },
   { href: "#ai", label: "Trợ lý A.I" },
   { href: "#operations", label: "Vận hành" },
   { href: "#contact", label: "Liên hệ" },

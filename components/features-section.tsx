@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useInView, Variants } from "framer-motion";
 import { BookOpen, CheckCircle2, Film, Headphones, ImageIcon, LayoutDashboard, Layers, PenTool } from "lucide-react";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { TypingAnimation } from "./ui/typing-animation";
 
 function useMounted() {
   const [mounted, setMounted] = useState(false);
@@ -381,7 +382,7 @@ export function FeaturesSection() {
             Tính Năng Nổi Bật
           </span>
           <h2 id="features-heading" className="mx-auto mt-2 max-w-3xl text-4xl font-extrabold leading-tight tracking-tight text-zinc-900 sm:text-5xl">
-            Nền tảng Thi Online toàn diện cho vận hành hiện đại
+            <TypingAnimation text="Nền tảng Thi Online toàn diện cho vận hành hiện đại" delay={0.2} />
           </h2>
         </motion.div>
 

@@ -3,6 +3,7 @@
 import AOS from "aos";
 import "aos/dist/aos.css";
 import { useEffect, useState, type FormEvent } from "react";
+import { TypingAnimation } from "./ui/typing-animation";
 
 type FormData = {
   name: string;
@@ -128,9 +129,8 @@ export function ContactSection() {
                 Liên hệ với chúng tôi
               </p>
               <h2 id="contact-heading" className="mt-5 text-3xl font-bold leading-tight text-zinc-900 sm:text-4xl">
-                Bắt đầu hành trình
-                <br />
-                <span className="text-[#D53C4B]">số hoá cùng Lilia</span>
+                <TypingAnimation className="block" text="Bắt đầu hành trình" delay={0.2} />
+                <TypingAnimation className="text-[#D53C4B]" text="số hoá cùng Lilia" delay={1} />
               </h2>
               <p className="mt-4 max-w-md text-base leading-7 text-zinc-600 sm:text-lg">
                 Để lại thông tin, đội ngũ của chúng tôi sẽ liên hệ tư vấn giải pháp phù hợp nhất cho tổ chức của bạn.
